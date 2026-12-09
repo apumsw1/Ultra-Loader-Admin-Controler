@@ -1,9 +1,11 @@
 package com.ultraloader.admin.ui.activation
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
@@ -255,7 +257,10 @@ fun ActivationKeysScreen(
             }
 
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.horizontalScroll(rememberScrollState())
+                ) {
                     listOf("ALL", "ACTIVE", "UNUSED", "EXPIRED", "REVOKED").forEach { st ->
                         FilterChip(
                             selected = statusFilter == st,
@@ -298,7 +303,10 @@ fun ActivationKeysScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.horizontalScroll(rememberScrollState())
+                        ) {
                             OutlinedButton(onClick = {
                                 clipboard.setText(AnnotatedString(k.keyHint))
                             }) {
@@ -321,7 +329,10 @@ fun ActivationKeysScreen(
                                 Text(if (isSubadmin) "Paid Reset" else "Reset")
                             }
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.horizontalScroll(rememberScrollState())
+                        ) {
                             Button(
                                 onClick = { onSetStatus(k.keyHint, true) },
                                 colors = ButtonDefaults.buttonColors(containerColor = DangerRed)

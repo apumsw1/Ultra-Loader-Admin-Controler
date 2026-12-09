@@ -1,8 +1,10 @@
 import { FormEvent, useState } from 'react';
 import {
   ArrowLeft,
+  CheckCircle2,
   Eye,
   EyeOff,
+  Globe,
   Lock,
   ShieldCheck,
   UserCheck,
@@ -33,6 +35,38 @@ export function LoginView({
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [panelCheck, setPanelCheck] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
+  const [checkingPanel, setCheckingPanel] = useState(false);
+
+  const handleCheckPanel = async () => {
+    const clean = baseUrl.trim().replace(/\/+$/, '');
+    if (!clean) {
+      setPanelCheck({ ok: false, message: 'Enter a valid panel URL.' });
+      return;
+    }
+    setCheckingPanel(true);
+    setPanelCheck(null);
+    try {
+      const res = await fetch(clean, { method: 'GET' });
+      setPanelCheck({
+        ok: res.ok,
+        message: res.ok
+          ? `Connected to Ultra Loader Panel (HTTP ${res.status})`
+          : `Panel responded with HTTP ${res.status}`,
+      });
+    } catch (err) {
+      setPanelCheck({
+        ok: false,
+        message:
+          err instanceof Error ? err.message : 'Unable to reach panel URL',
+      });
+    } finally {
+      setCheckingPanel(false);
+    }
+  };
 
   const handleAdminSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -310,17 +344,56 @@ export function LoginView({
             </form>
           )}
 
-          <div className="border-t border-slate-800 pt-4 space-y-1.5">
+          <div className="border-t border-slate-800 pt-4 space-y-2">
             <label className="block space-y-1">
               <span className="text-xs text-slate-400">Backend Panel URL</span>
               <input
                 type="url"
                 value={baseUrl}
-                onChange={(e) => onBaseUrlChange(e.target.value)}
+                onChange={(e) => {
+                  setPanelCheck(null);
+                  onBaseUrlChange(e.target.value);
+                }}
                 placeholder={DEFAULT_BACKEND_BASE_URL}
                 className="w-full rounded-lg border border-slate-800 bg-[#080E19] px-3 py-1.5 text-xs font-mono text-slate-300 focus:border-cyan-500 focus:outline-none"
               />
             </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleCheckPanel()}
+                disabled={checkingPanel}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#080E19] px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800 disabled:opacity-50"
+              >
+                <Globe className="h-3.5 w-3.5 text-cyan-400" />
+                <span>
+                  {checkingPanel ? 'Checking...' : 'Verify Panel Link'}
+                </span>
+              </button>
+              {baseUrl.trim().replace(/\/+$/, '') !==
+                DEFAULT_BACKEND_BASE_URL && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPanelCheck(null);
+                    onBaseUrlChange(DEFAULT_BACKEND_BASE_URL);
+                  }}
+                  className="text-xs text-cyan-400 hover:underline"
+                >
+                  Reset to Default Panel
+                </button>
+              )}
+            </div>
+            {panelCheck && (
+              <div
+                className={`flex items-center gap-1.5 text-xs ${
+                  panelCheck.ok ? 'text-emerald-400' : 'text-rose-400'
+                }`}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                <span>{panelCheck.message}</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

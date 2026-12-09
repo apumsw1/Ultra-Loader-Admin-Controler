@@ -26,11 +26,26 @@ fun FlashMessageScreen(
     val context = LocalContext.current
     val state by adminViewModel.state.collectAsState()
 
-    var active by remember(state.flashConfig) { mutableStateOf(state.flashConfig.active) }
-    var title by remember(state.flashConfig) { mutableStateOf(state.flashConfig.title) }
-    var message by remember(state.flashConfig) { mutableStateOf(state.flashConfig.message) }
-    var fileUrl by remember(state.flashConfig) { mutableStateOf(state.flashConfig.fileUrl) }
-    var fileName by remember(state.flashConfig) { mutableStateOf(state.flashConfig.fileName) }
+    var active by remember { mutableStateOf(state.flashConfig.active) }
+    var title by remember { mutableStateOf(state.flashConfig.title) }
+    var message by remember { mutableStateOf(state.flashConfig.message) }
+    var fileUrl by remember { mutableStateOf(state.flashConfig.fileUrl) }
+    var fileName by remember { mutableStateOf(state.flashConfig.fileName) }
+    var initialized by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.flashConfig) {
+        if (!initialized) {
+            active = state.flashConfig.active
+            title = state.flashConfig.title
+            message = state.flashConfig.message
+            fileUrl = state.flashConfig.fileUrl
+            fileName = state.flashConfig.fileName
+            initialized = true
+        } else {
+            fileUrl = state.flashConfig.fileUrl
+            fileName = state.flashConfig.fileName
+        }
+    }
 
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
