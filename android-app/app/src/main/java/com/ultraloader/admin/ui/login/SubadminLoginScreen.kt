@@ -59,7 +59,7 @@ fun SubadminLoginScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Authenticates directly via POST /api/subadmin/login",
+                        text = "Enter your subadmin username and password",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )

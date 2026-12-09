@@ -724,9 +724,6 @@ export function AdminConsole({ baseUrl, token, onLogout }: AdminConsoleProps) {
               <h1 className="text-base font-semibold text-white">
                 {navItems.find((i) => i.id === section)?.label}
               </h1>
-              <p className="text-xs text-slate-400 font-mono truncate max-w-xs sm:max-w-md">
-                {baseUrl}
-              </p>
             </div>
           </div>
           <span className="text-xs font-medium text-cyan-400">
@@ -2069,12 +2066,10 @@ export function AdminConsole({ baseUrl, token, onLogout }: AdminConsoleProps) {
               <p className="text-sm text-slate-300 leading-relaxed">
                 The complete Android Studio project is generated in{' '}
                 <span className="font-mono text-cyan-300">android-app/</span>{' '}
-                and wired to every real endpoint of{' '}
-                <span className="font-mono text-cyan-300">{baseUrl}/api</span>.
-                Because this AI Studio container runs Node.js 22 without JDK or
-                the Android SDK, open{' '}
+                and pre-configured with the live Ultra Loader backend service.
+                Open{' '}
                 <span className="font-mono text-cyan-300">android-app/</span> in
-                Android Studio to build{' '}
+                Android Studio (or run the GitHub Actions workflow) to build{' '}
                 <span className="font-mono">assembleDebug</span> and signed
                 release APKs.
               </p>

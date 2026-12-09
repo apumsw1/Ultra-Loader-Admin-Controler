@@ -19,7 +19,6 @@ import com.ultraloader.admin.theme.*
 
 @Composable
 fun RoleSelectionScreen(
-    baseUrl: String,
     onSelectAdmin: () -> Unit,
     onSelectSubadmin: () -> Unit
 ) {
@@ -58,13 +57,6 @@ fun RoleSelectionScreen(
             icon = Icons.Default.SupervisedUserCircle,
             accent = IndigoAccent,
             onClick = onSelectSubadmin
-        )
-
-        Spacer(modifier = Modifier.height(28.dp))
-        Text(
-            text = "Backend: $baseUrl",
-            style = MaterialTheme.typography.bodySmall,
-            color = TextMuted
         )
     }
 }

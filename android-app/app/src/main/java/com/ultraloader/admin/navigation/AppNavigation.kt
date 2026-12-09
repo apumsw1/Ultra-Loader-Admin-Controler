@@ -64,7 +64,6 @@ fun AppNavigation(
 
         composable(ScreenRoutes.ROLE_SELECTION) {
             RoleSelectionScreen(
-                baseUrl = session.baseUrl,
                 onSelectAdmin = { navController.navigate(ScreenRoutes.ADMIN_LOGIN) },
                 onSelectSubadmin = { navController.navigate(ScreenRoutes.SUBADMIN_LOGIN) }
             )

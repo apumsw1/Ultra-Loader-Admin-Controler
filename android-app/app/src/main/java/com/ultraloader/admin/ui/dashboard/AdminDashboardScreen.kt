@@ -190,7 +190,7 @@ fun AdminDashboardScreen(
             item {
                 MenuItemCard(
                     title = "Settings & Session",
-                    subtitle = "Backend URL, version details & logout",
+                    subtitle = "Account info, app version & logout",
                     icon = Icons.Default.Settings,
                     onClick = onOpenSettings
                 )

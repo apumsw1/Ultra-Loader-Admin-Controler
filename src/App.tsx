@@ -6,12 +6,8 @@ import { SubadminConsole } from './components/SubadminConsole';
 
 const SESSION_TOKEN_KEY = 'ul_token';
 const SESSION_ROLE_KEY = 'ul_role';
-const SESSION_URL_KEY = 'ul_base_url';
-
 export function App() {
-  const [baseUrl, setBaseUrl] = useState<string>(() => {
-    return sessionStorage.getItem(SESSION_URL_KEY) || DEFAULT_BACKEND_BASE_URL;
-  });
+  const baseUrl = DEFAULT_BACKEND_BASE_URL;
 
   const [token, setToken] = useState<string>(() => {
     return sessionStorage.getItem(SESSION_TOKEN_KEY) || '';
@@ -22,15 +18,9 @@ export function App() {
     return saved === 'admin' || saved === 'subadmin' ? saved : '';
   });
 
-  const handleBaseUrlChange = (nextUrl: string) => {
-    setBaseUrl(nextUrl);
-    sessionStorage.setItem(SESSION_URL_KEY, nextUrl);
-  };
-
   const handleAuthenticated = (nextToken: string, nextRole: UserRole) => {
     sessionStorage.setItem(SESSION_TOKEN_KEY, nextToken);
     sessionStorage.setItem(SESSION_ROLE_KEY, nextRole);
-    sessionStorage.setItem(SESSION_URL_KEY, baseUrl);
     setToken(nextToken);
     setRole(nextRole);
   };
@@ -46,7 +36,6 @@ export function App() {
     return (
       <LoginView
         baseUrl={baseUrl}
-        onBaseUrlChange={handleBaseUrlChange}
         onAuthenticated={handleAuthenticated}
       />
     );

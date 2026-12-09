@@ -18,8 +18,6 @@ fun SettingsScreen(
     onLogout: () -> Unit
 ) {
     val session by authViewModel.session.collectAsState()
-    var baseUrlInput by remember(session.baseUrl) { mutableStateOf(session.baseUrl) }
-    var savedMsg by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         containerColor = DeepNavyBg,
@@ -50,37 +48,11 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
-                }
-            }
-
-            Card(
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = CharcoalSurface)
-            ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Backend URL", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
-                    OutlinedTextField(
-                        value = baseUrlInput,
-                        onValueChange = { baseUrlInput = it },
-                        label = { Text("Ultra Loader Backend URL") },
-                        modifier = Modifier.fillMaxWidth()
+                    Text(
+                        "Session Protection: AES-256 Encrypted Storage",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
                     )
-                    Button(
-                        onClick = {
-                            if (baseUrlInput.startsWith("https://")) {
-                                authViewModel.updateBaseUrl(baseUrlInput.trim())
-                                savedMsg = "Backend URL updated"
-                            } else {
-                                savedMsg = "URL must start with https://"
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("Save Backend URL")
-                    }
-                    if (!savedMsg.isNullOrBlank()) {
-                        Text(savedMsg.orEmpty(), color = CyanAccent, style = MaterialTheme.typography.bodySmall)
-                    }
                 }
             }
 

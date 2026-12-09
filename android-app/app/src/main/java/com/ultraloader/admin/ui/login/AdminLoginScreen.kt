@@ -59,7 +59,7 @@ fun AdminLoginScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Authenticates directly via POST /api/admin/login",
+                        text = "Enter your administrator password to continue",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
