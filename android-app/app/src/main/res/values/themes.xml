@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.UltraLoaderAdmin" parent="android:Theme.Material.NoActionBar" />
+</resources>
