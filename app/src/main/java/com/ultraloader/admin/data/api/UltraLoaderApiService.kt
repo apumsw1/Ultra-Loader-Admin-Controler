@@ -130,4 +130,7 @@ interface UltraLoaderApiService {
 
     @GET("api/subadmin/key-transactions")
     suspend fun getSubadminKeyTransactions(): KeyTransactionsResponse
+
+    @POST("api/admin/devices/token")
+    suspend fun registerDeviceToken(@Body request: DeviceTokenRequest): GenericMutationResponse
 }

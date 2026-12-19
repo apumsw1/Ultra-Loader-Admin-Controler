@@ -266,3 +266,9 @@ data class SubadminPricingPreviewResponse(
     val previouslyPaid: Double = 0.0,
     val availableBalance: Double = 0.0
 )
+
+data class DeviceTokenRequest(
+    @SerializedName("fcm_token") val fcmToken: String,
+    @SerializedName("device_name") val deviceName: String? = null
+)
+

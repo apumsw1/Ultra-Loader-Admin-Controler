@@ -257,4 +257,8 @@ class UltraLoaderRepository(private val client: RetrofitClient) {
     suspend fun getSubadminKeyTransactions() = safeCall {
         client.api().getSubadminKeyTransactions().transactions
     }
+
+    suspend fun registerDeviceToken(token: String) = safeCall {
+        client.api().registerDeviceToken(DeviceTokenRequest(token, android.os.Build.MODEL))
+    }
 }

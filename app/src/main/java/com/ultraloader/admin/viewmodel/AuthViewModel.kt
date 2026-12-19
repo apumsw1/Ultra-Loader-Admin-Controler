@@ -39,6 +39,19 @@ class AuthViewModel(
         sessionManager.updateBaseUrl(url)
     }
 
+    private fun registerFcmToken() {
+        com.google.firebase.messaging.FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                val token = task.result
+                if (!token.isNullOrBlank()) {
+                    viewModelScope.launch {
+                        runCatching { repository.registerDeviceToken(token) }
+                    }
+                }
+            }
+        }
+    }
+
     fun loginAsAdmin(password: String, onSuccess: () -> Unit) {
         if (password.isBlank()) {
             _uiState.value = _uiState.value.copy(error = "Enter admin password")
@@ -51,6 +64,7 @@ class AuthViewModel(
                     val token = res.data.token.orEmpty()
                     sessionManager.startSession(token, UserRole.ADMIN, _uiState.value.rememberSession)
                     _uiState.value = _uiState.value.copy(loading = false)
+                    registerFcmToken()
                     onSuccess()
                 }
                 is ApiResult.Error -> {
@@ -76,6 +90,7 @@ class AuthViewModel(
                     val token = res.data.token.orEmpty()
                     sessionManager.startSession(token, UserRole.SUBADMIN, _uiState.value.rememberSession)
                     _uiState.value = _uiState.value.copy(loading = false)
+                    registerFcmToken()
                     onSuccess()
                 }
                 is ApiResult.Error -> {
