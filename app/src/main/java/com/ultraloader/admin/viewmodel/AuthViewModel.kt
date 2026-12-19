@@ -40,15 +40,19 @@ class AuthViewModel(
     }
 
     private fun registerFcmToken() {
-        com.google.firebase.messaging.FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                val token = task.result
-                if (!token.isNullOrBlank()) {
-                    viewModelScope.launch {
-                        runCatching { repository.registerDeviceToken(token) }
+        try {
+            com.google.firebase.messaging.FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val token = task.result
+                    if (!token.isNullOrBlank()) {
+                        viewModelScope.launch {
+                            runCatching { repository.registerDeviceToken(token) }
+                        }
                     }
                 }
             }
+        } catch (e: Exception) {
+            // Firebase not initialized or unavailable - safely ignore so login never crashes
         }
     }
 
