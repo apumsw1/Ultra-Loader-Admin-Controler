@@ -4,11 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -20,6 +16,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.ultraloader.admin.BuildConfig
 import com.ultraloader.admin.theme.*
+import com.ultraloader.admin.ui.components.AnimatedUltraLoaderLogo
 import kotlinx.coroutines.delay
 
 @Composable
@@ -59,22 +56,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 .scale(scale)
                 .padding(24.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(84.dp)
-                    .background(
-                        brush = Brush.linearGradient(listOf(CyanAccent, IndigoAccent)),
-                        shape = RoundedCornerShape(22.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Shield,
-                    contentDescription = "Ultra Loader Logo",
-                    tint = DeepNavyBg,
-                    modifier = Modifier.size(44.dp)
-                )
-            }
+            AnimatedUltraLoaderLogo(size = 84.dp, iconSize = 44.dp)
             Spacer(modifier = Modifier.height(20.dp))
             Text(
                 text = "ULTRA LOADER ADMIN",

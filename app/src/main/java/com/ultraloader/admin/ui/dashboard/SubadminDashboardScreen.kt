@@ -1,12 +1,15 @@
 package com.ultraloader.admin.ui.dashboard
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ultraloader.admin.theme.*
@@ -59,12 +62,24 @@ fun SubadminDashboardScreen(
                 item { LoadingView() }
             }
 
-            if (!state.error.isNullOrBlank()) {
-                item {
-                    ErrorView(
-                        message = state.error.orEmpty(),
-                        onRetry = { subadminViewModel.loadAll(onUnauthorized = onLogout) }
-                    )
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = CardSurface),
+                    border = BorderStroke(1.dp, ElevatedBorder)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AnimatedUltraLoaderLogo(size = 56.dp, iconSize = 28.dp)
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Column {
+                            Text("SUBADMIN PORTAL", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+                            Text("Ultra Loader License Management", style = MaterialTheme.typography.bodySmall, color = CyanAccent)
+                        }
+                    }
                 }
             }
 
